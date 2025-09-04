@@ -1,19 +1,19 @@
-export const CHANGE_AVATAR = 'CHANGE_AVATAR';
+import type {StatsActionInterface} from "../utils/constants.ts";
 
-export const changeAvatar = (avatar: string) => ({
-  type: CHANGE_AVATAR,
-  payload: avatar,
-});
+export const CHANGE_AVATAR = "CHANGE_AVATAR";
+export const CHANGE_STATS = "CHANGE_STATS";
 
-export const FOLLOWERS = 'CHANGE_FOLLOWERS';
- export const followers = (followers: number) => ({
-  type: FOLLOWERS,
-  payload: followers,
- }
- )
-export const FOLLOWING = 'CHANGE_FOLLOWING';
- export const following = (following: number) => ({
-  type: FOLLOWING,
-  payload: following,
- }
- )
+
+export const changeAvatar = (url: string) => ({
+    type: CHANGE_AVATAR,
+    payload: url
+})
+
+
+export const changeStats = (statsType: string, sum: number) => ({
+    type: CHANGE_STATS,
+    payload: {
+        statsType, sum
+    } as StatsActionInterface
+
+})

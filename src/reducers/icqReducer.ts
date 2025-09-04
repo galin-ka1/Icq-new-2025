@@ -1,32 +1,27 @@
-import type {IcqInterface} from "../utils/constants.ts";
+import {CHANGE_AVATAR, CHANGE_STATS} from "../actions/icqActions.ts";
+import type {ActionInterface, IcqInterface} from "../utils/constants.ts";
 
-export const icqReducer = (state: IcqInterface = initialState, action: any): IcqInterface => {
+export const icqReducer = (state: IcqInterface, action: ActionInterface) => {
     switch (action.type) {
-        case 'CHANGE_AVATAR':
+        case CHANGE_AVATAR:
             return {
-                ...state,
-                user: {
+                ...state, user: {
                     ...state.user,
                     avatar: action.payload || state.user.avatar
                 }
-            };
-        case 'CHANGE_FOLLOWERS':
-            return {
-                ...state,
-                stats: {
-                    ...state.stats,
-                    followers: action.payload ?? state.stats.followers
-                }
-            };
-        case 'CHANGE_FOLLOWING':
-            return {
-                ...state,
-                stats: {
-                    ...state.stats,
-                    following: action.payload ?? state.stats.following
-                }
-            };
+            } as IcqInterface;
+        case CHANGE_STATS: {
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-expect-error
+            const res = state.stats[action.payload.statsType] + action.payload.sum;
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-expect-error
+            const stats = {...state.stats, [action.payload.statsType]: res >= 0 ? res : 0};
+            return {...state, stats};
+        }
+
         default:
             return state;
+
     }
-};
+}

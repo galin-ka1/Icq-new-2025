@@ -1,43 +1,36 @@
 import Avatar from "./Avatar.tsx";
-import type { IcqInterface } from "../utils/constants.ts";
-import { useDispatch, useSelector } from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
+import type {IcqInterface} from "../utils/constants.ts";
+import {changeStats} from "../actions/icqActions.ts";
 
 const Stats = () => {
-    const { name } = useSelector((state: IcqInterface) => state.user);
-    const followers = useSelector((state: IcqInterface) => state.stats.followers);
-    const following = useSelector((state: IcqInterface) => state.stats.following);
+    const {user, stats} = useSelector((state: IcqInterface) => state);
     const dispatch = useDispatch();
 
     return (
-        <div className="user-stats">
+        <div className={'user-stats'}>
             <div>
-                <Avatar />
-                <p>Name: {name}</p>
+                <Avatar/>
+                <p>Name: {user.name}</p>
             </div>
-            <div className="stats">
+            <div className={'stats'}>
                 <div
-                    onClick={() => dispatch({ type: "CHANGE_FOLLOWERS", payload: followers + 1 })}
+                    onClick={() =>
+                        dispatch(changeStats("followers", 1))}
                     onContextMenu={(e) => {
                         e.preventDefault();
-                        dispatch({ type: "CHANGE_FOLLOWERS", payload: Math.max(followers - 1, 0) });
-                    }}
-                >
-                    Followers: {followers}
-                </div>
-
+                        dispatch(changeStats("followers", -1))
+                    }}>Followers: {stats.followers}</div>
                 <div
-                    onClick={() => dispatch({ type: "CHANGE_FOLLOWING", payload: following + 1 })}
+                    onClick={() =>
+                        dispatch(changeStats("following", 1))}
                     onContextMenu={(e) => {
                         e.preventDefault();
-                        dispatch({ type: "CHANGE_FOLLOWING", payload: Math.max(following - 1, 0) });
-                    }}
-                >
-                    Following: {following}
-                </div>
+                        dispatch(changeStats("following", -1))
+                    }}>Following: {stats.following}</div>
             </div>
         </div>
     );
 };
 
 export default Stats;
-
